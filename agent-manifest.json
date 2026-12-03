@@ -1,0 +1,41 @@
+{
+  "brand": "Alder Quay Records Office",
+  "profile": "worldwide-agentic-web-mvp/0.2",
+  "networks": [
+    {
+      "name": "document_help",
+      "front_man": "records_desk",
+      "hocon": "./document_help.network.json",
+      "description": "Answers questions from the fictional Records Office's published document facts. Does not issue certificates or look up records.",
+      "tags": [
+        "public-service",
+        "documents"
+      ],
+      "sample_queries": [
+        "What is a Certificate of Residence and how do I get one?",
+        "When is the desk open?",
+        "Can you issue a passport?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://openrouter.ai/api/v1",
+    "requires_key": true
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No peer or MCP calls are declared; inference uses the caller's model settings."
+  },
+  "deployment": {
+    "mode": "static"
+  },
+  "runtime": {
+    "module": "./runtime/index.js",
+    "version": "0.1.0",
+    "licence": "Apache-2.0"
+  }
+}

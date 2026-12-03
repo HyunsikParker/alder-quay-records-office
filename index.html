@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en-GB" data-org="records">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Certificates and records · Alder Quay Records Office</title>
+<meta name="description" content="Certificates of Residence and register extracts from the Alder Quay Records Office, with a records desk other sites can ask.">
+<link rel="agent-manifest" href="./agent-manifest.json">
+<link rel="icon" href="data:,">
+<link rel="preload" href="./kit/fonts/AtkinsonHyperlegibleNext-Variable.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="./kit/kit.css">
+<script type="module" src="./page.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="band">
+  <div class="band-inner">
+    <a class="wordmark" href="./"><span class="wordmark-mark" aria-hidden="true">RO</span>Alder Quay Records Office</a>
+    <span class="demo-tag">Invented office, for a demonstration</span>
+    <nav class="band-tools" aria-label="Page tools">
+      <button type="button" id="open-activity" aria-expanded="false" aria-controls="activity">Activity<span class="count" id="activity-count">0</span></button>
+      <button type="button" id="open-model">Model</button>
+    </nav>
+  </div>
+</header>
+
+<div class="frame">
+  <div class="masthead">
+    <div>
+      <h1>Certificates and records</h1>
+      <p class="lede">Papers that show where you live, issued at the desk or by post.</p>
+    </div>
+  </div>
+
+  <div class="layout">
+    <main id="main">
+      <div class="doc-list">
+        <!-- records:documents -->
+        <article class="doc">
+          <h2>Certificate of Residence</h2><span class="doc-price">£4</span>
+          <p>Confirms the address where you are registered in the borough. The council accepts it as proof of address for a resident parking permit for three months from the date it is issued.</p>
+          <p class="muted">At the desk it is issued the same day; bring photo identification. Requested on the office's website, it is posted within two working days.</p>
+        </article>
+        <article class="doc">
+          <h2>Register extract</h2><span class="doc-price">£7</span>
+          <p>Lists everyone registered at one address. Ready in five working days.</p>
+          <p class="muted">Not needed for a parking permit.</p>
+        </article>
+        <p class="muted">The office does not issue passports, driving licences or parking permits.</p>
+        <!-- /records:documents -->
+      </div>
+
+      <section class="for-sites" aria-labelledby="for-sites-title">
+        <h2 id="for-sites-title">Ask the records desk from your own site</h2>
+        <p>This site serves the public network files. In the Council demo, the browser asks before fetching them, then runs the network in the Council tab with the visitor’s selected model.</p>
+        <p>The network receives a document question and may also receive the allowed language and reading level. The Council does not forward form values as private context. Leave personal details out of questions.</p>
+        <p><code id="network-url">document_help</code> <button class="link-btn" type="button" id="copy-url">Copy address</button></p>
+      </section>
+    </main>
+
+    <aside class="side" aria-label="Opening hours and questions">
+      <section class="hours" aria-labelledby="hours-title">
+        <h2 id="hours-title">Desk hours</h2>
+        <dl>
+          <!-- records:hours -->
+          <dt>Mon to Fri</dt><dd>9:00 to 16:30</dd>
+          <dt>Thursday</dt><dd>until 19:00</dd>
+          <dt>Public holidays</dt><dd>closed</dd>
+          <dt>Where</dt><dd>2 Harbour Steps, Alder Quay</dd>
+          <!-- /records:hours -->
+        </dl>
+      </section>
+      <section class="ask" aria-labelledby="ask-title">
+        <h2 id="ask-title">Ask the records desk</h2>
+        <form class="ask-row" id="ask-form">
+          <label class="visually-hidden" for="ask-input">Your question</label>
+          <input id="ask-input" autocomplete="off" required>
+          <button class="btn btn-main" type="submit">Ask</button>
+        </form>
+        <ul class="ask-try" id="ask-try"></ul>
+        <div class="answer" id="answer" aria-live="polite"></div>
+      </section>
+    </aside>
+  </div>
+</div>
+
+<footer class="footer">
+  <p>The Records Office and the Council are fictional. Prices, addresses and hours are made up. This site does not issue documents or look up real records.</p>
+  <p>This office publishes its agent network in <a href="./agent-manifest.json">agent-manifest.json</a>.</p>
+  <p>Public network files: Records Office · <span id="page-origin">https://hyunsikparker.github.io</span>.</p>
+</footer>
+
+<dialog id="model" aria-label="Model settings"></dialog>
+<aside class="drawer" id="activity" aria-labelledby="activity-title" hidden>
+  <div class="drawer-head"><h2 id="activity-title">What happened on this page</h2><button class="link-btn" type="button" id="close-activity">Close</button></div>
+  <ol id="activity-list"></ol>
+</aside>
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
