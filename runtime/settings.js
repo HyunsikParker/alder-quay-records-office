@@ -3,6 +3,7 @@
 // The profile lives in origin-scoped browser storage and nowhere else. It is never read from
 // the page URL, never written to a published file, and the visitor can delete it.
 
+import { developmentDomain } from "./development.js";
 import { isLoopback } from "./manifest.js";
 
 const STORAGE_KEY = "oaw.model-settings.v1";
@@ -10,6 +11,18 @@ const STORAGE_KEY = "oaw.model-settings.v1";
 function memoryStorage() {
   const map = new Map();
   return { getItem: key => (map.has(key) ? map.get(key) : null), setItem: (key, value) => map.set(key, String(value)), removeItem: key => map.delete(key) };
+}
+
+// An empty address uses the site's default provider.
+export function providerAddressError(address) {
+  if (!address) return "";
+  let url;
+  try { url = new URL(address); } catch { return "The provider address is not a URL."; }
+  if (url.username || url.password) return "Do not put a key or password in the provider address.";
+  if (url.protocol === "https:") return "";
+  if (!developmentDomain) return "Use an HTTPS provider address. HTTP models work only in the local preview.";
+  if (url.protocol === "http:" && isLoopback(url.hostname)) return "";
+  return "The provider address must be https, or http on this computer.";
 }
 
 export class ModelSettings {
@@ -31,12 +44,8 @@ export class ModelSettings {
 
   save({ baseUrl = "", model = "", key = "" } = {}) {
     const cleanUrl = String(baseUrl).trim().replace(/\/$/, "");
-    if (cleanUrl) {
-      let parsed;
-      try { parsed = new URL(cleanUrl); } catch { throw new Error("The provider address is not a URL."); }
-      if (parsed.username || parsed.password) throw new Error("Do not put a key or password in the provider address.");
-      if (parsed.protocol !== "https:" && !(parsed.protocol === "http:" && isLoopback(parsed.hostname))) throw new Error("The provider address must be https, or http on this computer.");
-    }
+    const error = providerAddressError(cleanUrl);
+    if (error) throw new Error(error);
     this.storage.setItem(STORAGE_KEY, JSON.stringify({ baseUrl: cleanUrl, model: String(model).trim(), key: String(key).trim() }));
     return this.get();
   }

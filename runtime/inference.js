@@ -9,6 +9,7 @@
 // supply one. This file holds the default implementation, an OpenAI-compatible client that
 // streams. A local engine or a browser's built-in model can stand in by offering the same method.
 
+import { providerAddressError } from "./settings.js";
 import { assertDirectResponse, isLoopbackEndpoint } from "./manifest.js";
 
 export class SetupError extends Error {
@@ -60,6 +61,8 @@ export function createOpenAIInference({ fetch: fetchImpl = globalThis.fetch, tim
     kind: "openai-compatible",
     async chat({ router, model, messages, tools, temperature, signal, onDelta }) {
       if (!router?.baseUrl) throw new SetupError("This site names no model provider. Open Model settings and enter one.");
+      const addressError = providerAddressError(router.baseUrl);
+      if (addressError) throw new SetupError(addressError);
       if (router.requiresKey && !router.key) {
         // A missing key stops the call with a setup message (spec 4, "Static BYOK option").
         throw new SetupError(`${hostOf(router.baseUrl)} needs a key. Open Model settings and paste yours. It stays in this browser and is sent only to ${hostOf(router.baseUrl)}.`);

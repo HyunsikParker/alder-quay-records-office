@@ -2,6 +2,7 @@
 // model settings and short messages. The visitor reviews proposed writes and chooses whether
 // to contact a peer; manual page settings are direct controls.
 
+import { providerAddressError } from "../runtime/settings.js";
 import { selectRouter } from "../runtime/index.js";
 import { describeChange } from "./adapter.js";
 
@@ -247,7 +248,7 @@ export class ModelPanel {
 
   status() {
     const router = selectRouter(this.runtime.manifest, this.runtime.settings.get());
-    const ready = !router.requiresKey || Boolean(router.key);
+    const ready = !providerAddressError(router.baseUrl) && (!router.requiresKey || Boolean(router.key));
     return { ready, host: hostOf(router.baseUrl), model: router.model, keyNeeded: router.requiresKey, hasKey: Boolean(router.key) };
   }
 
@@ -255,7 +256,7 @@ export class ModelPanel {
     const saved = this.runtime.settings.get() || {};
     const localModelUrl = this.dialog.dataset.localModelUrl;
     const field = (id, label, props) => h("p", { class: "field-row" }, h("label", { for: id }, label), h("input", { id, ...props }));
-    const message = h("p", { class: "form-message", role: "status" });
+    const message = h("p", { class: "form-message", role: "status" }, providerAddressError(saved.baseUrl));
     const form = h("form", { class: "model-form", method: "dialog" },
       h("h2", {}, "Model for the page assistant"),
       h("p", { class: "muted" }, "The agent network runs in this tab; model requests and your key go to the provider below. This demo supplies no key or inference credits."),
